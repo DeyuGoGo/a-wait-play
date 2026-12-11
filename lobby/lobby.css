@@ -1,0 +1,60 @@
+
+:root { --ink: #150d26; --gold-ink: #7a3a00; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0818; }
+body { font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; color: #fff; -webkit-user-select: none; user-select: none; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.ui { position: fixed; left: 0; top: 0; width: 844px; height: 390px; transform-origin: 0 0; pointer-events: none; }
+.ui > * { pointer-events: auto; }
+
+.brand { position: absolute; right: 22px; top: 8px; width: 320px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.logo { width: 100%; margin: 0; animation: logo-drop 0.9s cubic-bezier(.2, 1.6, .4, 1) 0.35s both, bob 4s ease-in-out 1.3s infinite; }
+.logo { position: relative; }
+.logo::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0.7) 50%, rgba(255, 255, 255, 0) 58%) no-repeat;
+  background-size: 300% 100%; background-position: 150% 0; -webkit-mask: url(../assets/lobby/logo.webp) center / 100% 100% no-repeat; mask: url(../assets/lobby/logo.webp) center / 100% 100% no-repeat;
+  animation: logo-shine 4.5s ease-in-out 2.2s infinite; }
+.logo.fallback::after { display: none; }
+.logo img { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 0 rgba(13, 8, 24, 0.45)); }
+.logo-text { display: none; text-align: center; font-size: 62px; line-height: 1.15; font-weight: 900; letter-spacing: 4px; color: #ffe27a;
+  text-shadow: 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 3px 0 var(--ink), 0 -3px 0 var(--ink), 3px 3px 0 var(--ink), -3px 3px 0 var(--ink), 3px -3px 0 var(--ink), -3px -3px 0 var(--ink), 0 7px 0 var(--ink); }
+.logo.fallback img { display: none; }
+.logo.fallback .logo-text { display: block; }
+
+.tag { margin: 0; padding: 3px 16px; border: 2px solid var(--ink); border-radius: 999px; background: #6b55b5;
+  font-size: 13px; font-weight: 900; letter-spacing: 3px; animation: pop 0.5s ease-out 0.9s both;
+  text-shadow: 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 2px 0 var(--ink), 0 -2px 0 var(--ink); }
+
+.play { position: absolute; right: 44px; top: 262px; width: 250px; height: 80px; padding: 0; display: flex; align-items: center; justify-content: center; gap: 12px;
+  border: 3px solid var(--ink); border-radius: 22px; overflow: hidden; cursor: pointer; font: inherit;
+  background: linear-gradient(180deg, #fff6c2 0%, #ffd04d 40%, #f39a22 100%);
+  box-shadow: 0 6px 0 var(--ink), inset 0 -6px 0 rgba(176, 84, 0, 0.45), inset 0 3px 0 rgba(255, 255, 255, 0.7);
+  animation: pop 0.55s cubic-bezier(.2, 1.6, .4, 1) 0.7s both, pulse 2.4s ease-in-out 1.6s infinite; }
+.play svg { width: 28px; height: 28px; fill: #fff; stroke: var(--gold-ink); stroke-width: 2.4; stroke-linejoin: round; position: relative; }
+.play span { position: relative; font-size: 32px; font-weight: 900; letter-spacing: 3px; color: #fff;
+  text-shadow: 2px 0 0 var(--gold-ink), -2px 0 0 var(--gold-ink), 0 2px 0 var(--gold-ink), 0 -2px 0 var(--gold-ink), 2px 2px 0 var(--gold-ink), -2px 2px 0 var(--gold-ink), 2px -2px 0 var(--gold-ink), -2px -2px 0 var(--gold-ink), 0 3px 0 var(--gold-ink); }
+.play::after { content: ''; position: absolute; top: -20%; bottom: -20%; left: -40%; width: 26%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)); animation: shine 2.8s ease-in-out 1.8s infinite; }
+.play:hover { filter: brightness(1.06); }
+.play:active { translate: 0 4px; box-shadow: 0 2px 0 var(--ink), inset 0 -6px 0 rgba(176, 84, 0, 0.45), inset 0 3px 0 rgba(255, 255, 255, 0.7); }
+.play:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.nameplate { position: absolute; left: 22px; bottom: 16px; display: flex; align-items: center; gap: 8px; animation: slide-in 0.6s ease-out 0.8s both; }
+.faction { padding: 2px 10px; border: 2px solid var(--ink); border-radius: 8px; font-size: 12px; font-weight: 900; color: #fff;
+  text-shadow: 1px 0 0 var(--ink), -1px 0 0 var(--ink), 0 1px 0 var(--ink), 0 -1px 0 var(--ink); }
+.hero-name { font-size: 22px; font-weight: 900; letter-spacing: 2px;
+  text-shadow: 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 2px 0 var(--ink), 0 -2px 0 var(--ink), 2px 2px 0 var(--ink), -2px 2px 0 var(--ink), 2px -2px 0 var(--ink), -2px -2px 0 var(--ink); }
+
+.status { position: absolute; left: 0; right: 0; top: 180px; margin: 0; text-align: center; font-size: 14px; font-weight: 700; pointer-events: none; }
+.curtain { position: fixed; inset: 0; background: #0d0818; pointer-events: none; transition: opacity 0.6s ease; }
+.curtain.open { opacity: 0; }
+.curtain.leave { opacity: 1; transition-duration: 0.45s; }
+
+@keyframes logo-drop { from { opacity: 0; transform: translateY(-60px) scale(0.8); } to { opacity: 1; transform: none; } }
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes pulse { 0%, 100% { scale: 1; } 50% { scale: 1.035; } }
+@keyframes logo-shine { 0% { background-position: 150% 0; } 40%, 100% { background-position: -50% 0; } }
+@keyframes shine { 0% { left: -40%; } 45%, 100% { left: 130%; } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .logo, .logo::after, .play, .play::after { animation: none; } }
+.nameplate[hidden] { display: none; }

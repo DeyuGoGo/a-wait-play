@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>誒，你等一下｜大廳</title>
+<link rel="stylesheet" href="lobby.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<main id="ui" class="ui">
+  <div class="brand">
+  <h1 class="logo">
+    <img id="logo" src="../assets/lobby/logo.webp" alt="誒，你等一下">
+    <span class="logo-text" aria-hidden="true">誒，<br>你等一下</span>
+  </h1>
+  <p class="tag">八人自動戰棋</p>
+  </div>
+  <div id="nameplate" class="nameplate" hidden>
+    <span id="faction" class="faction"></span>
+    <span id="hero-name" class="hero-name"></span>
+  </div>
+  <button id="solo" class="play" type="button">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"></path></svg>
+    <span>單機遊戲</span>
+  </button>
+  <p id="status" class="status" role="status"></p>
+</main>
+<div id="curtain" class="curtain"></div>
+<script type="module" src="../play/lobby.js"></script>
+</body>
+</html>
