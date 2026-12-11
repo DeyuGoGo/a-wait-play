@@ -1,0 +1,46 @@
+#game-loading {
+  position: fixed; inset: 0; z-index: 10; box-sizing: border-box;
+  display: flex; align-items: flex-end; justify-content: flex-start;
+  padding: clamp(24px, 7vw, 104px); overflow: auto;
+  color: #fff4dc; text-align: left; isolation: isolate;
+  background: #21182a;
+  font-family: "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+#game-loading[hidden], #game-loading [hidden] { display: none; }
+#game-loading::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(19,12,27,.87), rgba(23,14,28,.34) 64%, transparent),
+    linear-gradient(0deg, rgba(21,13,25,.82), transparent 74%), url("assets/lobby/bg-night.webp") center 55% / cover;
+}
+.download-panel { width: min(100%, 460px); margin-block: auto 0; }
+.download-brand { width: clamp(130px, 21vw, 235px); height: auto; max-height: 20vh; object-fit: contain; object-position: left center; display: block; margin: 0 0 clamp(20px, 4vh, 42px); }
+#game-loading h1 { margin: 0 0 .4em; color: #fff5df; font-size: clamp(25px, 4vw, 46px); font-weight: 850; line-height: 1.15; }
+.download-hint { margin: 0 0 clamp(16px, 3.5vh, 28px); color: #eadfce; font-size: clamp(13px, 1.6vw, 16px); }
+.download-info { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+#loading-status { margin: 0; font-size: 14px; font-weight: 650; overflow-wrap: anywhere; }
+.download-count { flex: none; color: #ffdb8b; font-size: 13px; font-variant-numeric: tabular-nums; }
+#game-loading progress {
+  display: block; appearance: none; width: 100%; height: 8px; margin-top: 12px;
+  border: 0; border-radius: 8px; overflow: hidden; background: #584430; accent-color: #ffcf69;
+}
+#game-loading progress::-webkit-progress-bar { background: #584430; border-radius: 8px; }
+#game-loading progress::-webkit-progress-value { background: linear-gradient(90deg,#dc9748,#ffe6a5); border-radius: 8px; }
+#game-loading progress::-moz-progress-bar { background: #ffcf69; border-radius: 8px; }
+#game-loading progress:indeterminate { background: repeating-linear-gradient(120deg,#735633 0 9px,#a07540 9px 18px); }
+#game-loading progress:indeterminate::-webkit-progress-bar { background: transparent; }
+#game-loading[data-view="match"] { background: rgba(17,12,23,.84); align-items: center; justify-content: center; }
+#game-loading[data-view="match"]::before, #game-loading[data-view="match"] .download-brand { display: none; }
+#game-loading[data-view="match"] .download-panel { margin: auto; }
+#game-loading.download-error progress, #game-loading.download-error .download-count { display: none; }
+#retry-game { margin-top: 16px; padding: 10px 20px; border: 1px solid #ffe1a2; border-radius: 8px; background: #f4c46c; color: #302017; font: 750 15px system-ui,sans-serif; cursor: pointer; }
+#retry-game:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+@media (max-width: 600px) and (orientation: portrait) {
+  #game-loading { padding: 28px 24px max(44px, env(safe-area-inset-bottom)); }
+  #game-loading::before { background-position: center, center, 56% center; }
+  .download-brand { width: 160px; }
+}
+@media (max-height: 460px) {
+  #game-loading { padding: 14px max(26px, env(safe-area-inset-left)); }
+  .download-brand { width: 125px; margin-bottom: 10px; }
+  .download-hint { margin-bottom: 12px; }
+}
