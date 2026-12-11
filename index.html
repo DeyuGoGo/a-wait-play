@@ -8,10 +8,34 @@
 
       if (!location.search) location.replace('lobby/' + location.hash);
     </script>
+    <style>
+      #game-loading { position: fixed; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1.5rem; text-align: center; background: rgba(16, 12, 27, .94); color: #fff0cf; font: 600 1rem/1.6 system-ui, sans-serif; }
+      #game-loading[hidden], #game-loading [hidden] { display: none; }
+      #game-loading p { margin: 0; }
+      #game-loading progress { width: 9rem; height: .4rem; accent-color: #f6cd78; }
+      #game-loading button { padding: .6rem 1.4rem; border: 0; border-radius: .55rem; background: #f6cd78; color: #241a28; font: inherit; cursor: pointer; }
+    </style>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <canvas id="game"></canvas>
-    <script type="module" src="play/main.js"></script>
+    <section id="game-loading" aria-label="遊戲載入">
+      <p id="loading-status" role="status">正在進入棋盤…</p>
+      <progress aria-label="遊戲載入中"></progress>
+      <button id="retry-game" type="button" hidden>重新載入遊戲</button>
+    </section>
+    <script>
+      const retry = document.getElementById('retry-game');
+      retry.addEventListener('click', () => location.reload());
+      window.showGameLoadError = error => {
+        console.error(error);
+        document.getElementById('game-loading').hidden = false;
+        document.getElementById('loading-status').textContent = '遊戲載入失敗，請確認網路連線後再試一次。';
+        document.querySelector('#game-loading progress').hidden = true;
+        retry.hidden = false;
+        retry.focus();
+      };
+      if (location.search) import('./play/main-9726cac55861.js').catch(window.showGameLoadError);
+    </script>
   </body>
 </html>
