@@ -8,7 +8,7 @@
 
       if (!location.search) location.replace('lobby/' + location.hash);
     </script>
-    <link rel="stylesheet" href="download-d48edee8ba9f.css" />
+    <link rel="stylesheet" href="download-60627f3a5249.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -16,17 +16,19 @@
 <section id="game-loading" aria-labelledby="download-title">
   <div class="download-panel">
     <img class="download-brand" src="./assets/lobby/logo.webp" alt="誒，你等一下">
-    <h1 id="download-title">下載遊戲資源</h1>
-    <p class="download-hint">準備好後會自動進入棋盤。</p>
     <div class="download-info">
-      <p id="loading-status" role="status">正在載入遊戲程式…</p>
+      <h1 id="download-title">載入中</h1>
       <span class="download-count"></span>
     </div>
-    <progress aria-label="遊戲資源準備進度"></progress>
+    <progress aria-label="遊戲載入進度"></progress>
+    <p id="loading-status" class="download-hint" role="status">準備好後會自動進入棋盤。</p>
     <button id="retry-game" type="button" hidden>重新載入遊戲</button>
   </div>
+  <div class="download-piece" aria-hidden="true">
+    <div class="piece-window"><img src="./assets/lobby/loading-pieces.webp" alt="" width="1536" height="256" decoding="async" fetchpriority="low"></div>
+  </div>
 </section>
-<script src="./play/download-screen-585c41de4f44.js" data-entry="./play/main-8b098ed07c79.js" data-query-only
-  onerror="document.getElementById('loading-status').textContent='下載頁載入失敗，請重新整理。';const retry=document.getElementById('retry-game');retry.hidden=false;retry.onclick=()=>location.reload()"></script>
+<script src="./play/download-screen-746fa9132d8b.js" data-entry="./play/main-8b098ed07c79.js" data-query-only
+  onerror="document.getElementById('loading-status').textContent='載入失敗，請重新整理。';const retry=document.getElementById('retry-game');retry.hidden=false;retry.onclick=()=>location.reload()"></script>
   </body>
 </html>
