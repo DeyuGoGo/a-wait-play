@@ -1,0 +1,61 @@
+/* 好友房沿用大廳的酒館、棋子、金色按鈕與深色粗框，戰局使用棋盤地板。 */
+:root { color-scheme: dark; --ink: #180f29; --cream: #fff1cd; --gold: #ffda7c; --purple: #51406d;
+  font: 16px/1.45 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; color: var(--cream); background: #21192b; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; background: transparent; }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(0deg, #241326aa, transparent 64%), url(../assets/lobby/bg-day.webp) center / cover; }
+body.night::before { background-image: linear-gradient(0deg, #1c122c99, transparent 64%), url(../assets/lobby/bg-night.webp); }
+body[data-view=game]::before { background-image: linear-gradient(#251c2acf, #191421db), url(../assets/backdrop/tavern.webp); }
+header, main { max-width: 1060px; margin: auto; padding-inline: clamp(12px, 4vw, 40px); }
+header, .room-head, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+header { padding-block: 16px; justify-content: space-between; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-weight: 900; font-size: clamp(1.55rem, 4vw, 2.2rem); color: var(--gold); text-shadow: 0 3px var(--ink); letter-spacing: .06em; }
+h2 { font-size: clamp(1.1rem, 3vw, 1.45rem); overflow-wrap: anywhere; }
+h3 { color: #efdbb9; font-size: 1rem; margin: 16px 0 6px; }
+header a, #clock:not(:empty) { color: #fff1ce; background: #392b51; box-shadow: 0 3px var(--ink); border: 2px solid var(--ink); border-radius: 100px; padding: 6px 14px; font-weight: 800; text-decoration: none; }
+#clock { font-variant-numeric: tabular-nums; }
+main { min-height: calc(100svh - 78px); display: grid; grid-template-columns: minmax(180px, 1fr) minmax(335px, .95fr); align-items: center; gap: clamp(18px, 6vw, 72px); padding-bottom: 28px; }
+.room-brand { display: grid; justify-items: center; align-self: center; }
+.room-brand img { display: block; width: min(100%, 370px); filter: drop-shadow(0 5px 1px #180d297a); }
+.chess-piece { width: clamp(100px, 14vw, 172px); aspect-ratio: 1; background: url(../assets/lobby/loading-pieces.webp) left center / 600% 100% no-repeat; filter: drop-shadow(0 6px 3px #160d2688); }
+.panel { min-width: 0; padding: clamp(16px, 3vw, 28px); border: 3px solid var(--ink); border-radius: 22px; background: linear-gradient(150deg, #443654fa, #241d32fa 80%); box-shadow: inset 0 0 0 2px #977a925c, 0 6px var(--ink), 0 12px 36px #170e244d; }
+#entry { display: grid; gap: 14px; } [hidden], #entry[hidden] { display: none; }
+label { color: #eeddbf; font-size: .9rem; font-weight: 800; }
+input, button { font: inherit; color: inherit; }
+input { width: 100%; margin-top: 5px; padding: 10px; border: 2px solid #756281; border-radius: 8px; background: #20192c; display: block; }
+button { cursor: pointer; border: 2px solid var(--ink); border-radius: 10px; padding: 7px 12px; background: linear-gradient(#68537f, #48395d); box-shadow: 0 3px var(--ink), inset 0 1px #a190ba; font-weight: 800; }
+button:enabled:hover { filter: brightness(1.12); }
+button:enabled:active { translate: 0 2px; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #ffda83; outline-offset: 2px; }
+button:disabled { opacity: .55; cursor: default; }
+button.primary, button[value=create] { background: linear-gradient(#fff1ab, #ffd253 40%, #ee9f2d); color: #502c16; box-shadow: 0 4px var(--ink), inset 0 -3px #c87c29; }
+button[value=create] { min-height: 46px; font-size: 1.1rem; }
+.join-row { display: grid; grid-template-columns: minmax(100px, 1fr) auto; align-items: end; gap: 8px; border-top: 1px solid #75657c; padding-top: 12px; }
+.join-row button { min-height: 44px; }
+#status { color: #ffd681; margin: 6px 0 12px; overflow-wrap: anywhere; }
+body[data-view=game] main { display: block; }
+body[data-view=game] .room-brand { display: none; }
+.room-head { justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.room-head button { font-size: .86rem; }
+#game > .primary { margin: 8px; }
+#seats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 0; margin: 0; list-style: none; }
+#seats li { min-width: 0; min-height: 44px; display: grid; grid-template-columns: 36px minmax(0,1fr); align-content: center; gap: 0 6px; border: 1px solid #77627b; border-radius: 8px; padding: 4px 6px; background: #32293d; }
+#seats li.mine { border-color: #f3cb6f; background: #4d3e42; }
+#seats img { grid-row: span 2; width: 36px; height: 36px; border-radius: 6px; object-fit: cover; }
+#seats strong { font-size: .88rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#seats small { font-size: .72rem; color: #d9c6bb; }
+#seats .empty-seat { display: grid; grid-template-columns: 1fr; place-items: center; border-style: dashed; color: #baaaba; background: #2a2235; font-size: .82rem; }
+body[data-view=game] #seats { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.actions { margin-top: 10px; }
+.grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; padding: 5px; background: #211b27 url(../assets/backdrop/tavern.webp) center / cover; border: 2px solid #170f21; border-radius: 12px; }
+.bench { grid-template-columns: repeat(9, minmax(0, 1fr)); } .shop { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid button, .cell { min-width: 0; min-height: 36px; padding: 2px; text-align: center; font-size: clamp(10px, 2vw, 14px); line-height: 1.2; border: 1px solid #b09270; border-radius: 6px; background: #483b49e8; box-shadow: none; }
+.grid button:empty, .cell:empty { background: #35273785; border-color: #9b7f684d; }
+.grid .selected, .selected { outline: 3px solid #ffce71; z-index: 1; }
+.portrait { width: 100%; height: clamp(28px, 6vw, 54px); object-fit: cover; object-position: 50% 25%; display: block; border-radius: 4px; }
+.shop .portrait { height: clamp(44px, 8vw, 78px); }
+.cell { overflow: hidden; } .cell.ally { border-color: #78c9ca; } .cell.enemy { border-color: #d38175; }
+.cell progress { width: 88%; height: 6px; } .muted { color: #baacbf; }
+@media (max-width: 700px) { main { min-height: 0; grid-template-columns: minmax(0,1fr); gap: 12px; max-width: 500px; } header { padding-block: 10px; } .room-brand img { width: min(48vw, 170px); } .chess-piece { display: none; } body[data-view=game] #seats { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-height: 520px) and (min-width: 701px) { main { align-items: start; } .room-brand img { width: 220px; } .chess-piece { width: 100px; } }
