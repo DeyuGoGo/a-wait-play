@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="room-server" content="https://a-wait-rooms.a-wait-rooms.workers.dev">
+  <title>棋手帳號｜誒，你等一下</title>
+  <link rel="stylesheet" href="room-4b9e7b4797ec.css">
+</head>
+<body>
+  <header><a id="back" href="../lobby/">‹ 遊戲大廳</a></header>
+  <main>
+    <div class="room-brand"><img src="../assets/lobby/logo.webp" alt="誒，你等一下"><span class="chess-piece" aria-hidden="true"></span></div>
+    <div class="panel">
+      <h1>棋手帳號</h1>
+      <p id="notice" role="status"></p>
+      <section id="welcome"><p>用 Google 登入，換裝置也能找回暱稱與好友房戰績。</p>
+        <div id="google-button"></div><a id="guest" href="./">以訪客進入好友房 ›</a>
+      </section>
+      <section id="member" hidden>
+        <form id="profile"><label>棋手暱稱<input id="nickname" required maxlength="20" autocomplete="nickname"></label>
+          <fieldset><legend>棋手頭像</legend><div id="avatars"></div></fieldset>
+          <button class="primary">儲存棋手資料</button>
+        </form>
+        <h2>最近戰績</h2><ol id="matches"></ol>
+        <button id="logout" type="button">登出</button>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./account-page-SOZB6P5N.js"></script>
+</body>
+</html>

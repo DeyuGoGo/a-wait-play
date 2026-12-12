@@ -9,7 +9,8 @@
 <style>#solo.play { top: 246px; height: 64px; }
 .friend-link { position: absolute; right: 44px; top: 322px; width: 250px; height: 52px; display: grid; place-items: center; border: 3px solid var(--ink); border-radius: 17px; background: linear-gradient(#9679d4, #59418c); color: #fff1d2; box-shadow: 0 4px var(--ink), inset 0 2px #c4a9f3; font-size: 22px; letter-spacing: 2px; font-weight: 900; text-shadow: 0 2px #31203f; text-decoration: none; }
 .friend-link:hover { filter: brightness(1.1); }
-.friend-link:focus-visible { outline: 3px solid #ffd464; outline-offset: 3px; }</style>
+.friend-link:focus-visible { outline: 3px solid #ffd464; outline-offset: 3px; }
+.friend-link.account-link { top: 14px; left: 136px; right: auto; width: auto; padding: 0 14px; height: 34px; border-radius: 999px; font-size: 14px; background: #433451; }</style>
 </head>
 <body>
 <canvas id="stage" aria-hidden="true"></canvas>
@@ -30,6 +31,7 @@
     <span>單機遊戲</span>
   </button>
   <a href="../room/" class="friend-link">好友開房</a>
+  <a href="../room/account.html" class="friend-link account-link">棋手帳號</a>
   <p id="status" class="status" role="status"></p>
 </main>
 <div id="curtain" class="curtain"></div>
