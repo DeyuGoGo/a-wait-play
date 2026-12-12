@@ -1,0 +1,23 @@
+/* 好友房的備戰棋盤、商店與回放，共用現有角色卡面。 */
+:root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; color: #f8edd9; background: #1c1924; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top right, #45344a, transparent 65%); }
+header, main { max-width: 850px; margin: auto; padding: 16px clamp(12px, 4vw, 32px); }
+header, .room-head, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+header { border-bottom: 1px solid #655768; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 1.4rem; } h2 { font-size: 1.2rem; } h3 { font-size: 1rem; margin: 14px 0 4px; }
+header a { color: #ecc987; margin-right: 8px; } #clock { margin-left: auto; font-variant-numeric: tabular-nums; }
+#entry { max-width: 350px; display: grid; gap: 10px; } [hidden], #entry[hidden] { display: none; }
+input, button { font: inherit; border: 1px solid #7a6c80; border-radius: 7px; padding: 7px 10px; color: inherit; background: #332b3e; }
+input { display: block; width: 100%; margin-top: 4px; } button { cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid #ffd782; }
+button:disabled { opacity: .55; cursor: default; } button.primary, form button { background: #ebc27a; color: #302319; font-weight: 700; }
+.selected { outline: 2px solid #ffcc75; } #status { color: #ffdc9f; min-height: 1.5em; }
+#seats { padding-left: 1.8rem; columns: 2; } #seats li { break-inside: avoid; margin-bottom: 4px; }
+.actions { margin-top: 8px; } .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.bench { grid-template-columns: repeat(9, minmax(0, 1fr)); } .shop { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid button, .cell { min-width: 0; min-height: 36px; padding: 2px; text-align: center; font-size: clamp(10px, 2vw, 14px); line-height: 1.2; }
+.grid button:empty { background: #292430; } .portrait { width: 100%; height: clamp(28px, 6vw, 54px); object-fit: cover; object-position: 50% 25%; display: block; border-radius: 4px; }
+.cell { background: #302936; border: 1px solid #47404b; border-radius: 4px; overflow: hidden; } .cell.ally { border-color: #78c9ca; } .cell.enemy { border-color: #d38175; }
+.cell progress { width: 88%; height: 6px; } .muted { color: #baacbf; }
