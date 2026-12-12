@@ -11,8 +11,23 @@
 .friend-link:hover { filter: brightness(1.1); }
 .friend-link:focus-visible { outline: 3px solid #ffd464; outline-offset: 3px; }
 .friend-link.account-link { top: 14px; left: 136px; right: auto; width: auto; padding: 0 14px; height: 34px; border-radius: 999px; font-size: 14px; background: #433451; }</style>
+<meta name="room-server" content="https://a-wait-rooms.a-wait-rooms.workers.dev">
+<link rel="stylesheet" href="../room/arrival-1b829e741fc9.css">
 </head>
-<body>
+<body class="arriving">
+<section id="arrival" aria-labelledby="arrival-title">
+  <div class="arrival-scene" aria-hidden="true"><span></span></div>
+  <div class="arrival-panel">
+    <img class="arrival-logo" src="../assets/lobby/logo.webp" alt="誒，你等一下">
+    <h1 id="arrival-title">進入大廳</h1>
+    <div id="arrival-choices" hidden>
+      <p>登入保存棋手身分與好友房戰績。</p>
+      <div id="arrival-google"></div>
+      <button type="button" id="arrival-guest">以訪客進入 <span aria-hidden="true">›</span></button>
+    </div>
+    <p id="arrival-status" role="status"></p>
+  </div>
+</section>
 <canvas id="stage" aria-hidden="true"></canvas>
 <main id="ui" class="ui">
   <div class="brand">
@@ -50,7 +65,8 @@
     <div class="piece-window"><img src="../assets/lobby/loading-pieces.webp" alt="" width="1536" height="256" decoding="async" fetchpriority="low"></div>
   </div>
 </section>
-<script src="../play/download-screen-526b5652d3a8.js" data-entry="../play/lobby-74457b7a7681.js"
+<script src="../play/download-screen-526b5652d3a8.js" data-lobby-entry="../play/lobby-74457b7a7681.js"
   onerror="document.getElementById('loading-status').textContent='載入失敗，請重新整理。';const retry=document.getElementById('retry-game');retry.hidden=false;retry.onclick=()=>location.reload()"></script>
+<script type="module" src="../room/lobby-entry-DS5CCYIM.js"></script>
 </body>
 </html>
