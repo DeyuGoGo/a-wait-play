@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <meta name="room-server" content="https://a-wait-rooms.a-wait-rooms.workers.dev" />
     <title>誒，你等一下</title>
+    <link rel="icon" href="./assets/lobby/logo.webp" />
     <script>
       // 沒帶參數＝從頭打開遊戲，先進大廳；大廳的「單機遊戲」會帶 ?play=solo 回來。測試網址（mode、scenario、aug…）照舊直接進遊戲。
       if (!location.search) location.replace('lobby/' + location.hash);
@@ -29,7 +30,7 @@
     <div class="piece-window"><img src="./assets/lobby/loading-pieces.webp" alt="" width="1536" height="256" decoding="async" fetchpriority="low"></div>
   </div>
 </section>
-<script src="./play/download-screen-cbbe00b7154b.js" data-entry="./play/main-d6a34a0972ab.js" data-query-only
+<script src="./play/download-screen-cbbe00b7154b.js" data-entry="./play/main-938e0a81fc9a.js" data-query-only
   onerror="document.getElementById('loading-status').textContent='載入失敗，請重新整理。';const retry=document.getElementById('retry-game');retry.hidden=false;retry.onclick=()=>location.reload()"></script>
   </body>
 </html>
