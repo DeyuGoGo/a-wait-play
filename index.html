@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="zh-Hant">
   <head>
-    <meta charset="utf-8" /><meta name="robots" content="noindex" />
+    <meta charset="utf-8" /><meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="room-server" content="https://a-wait-rooms.a-wait-rooms.workers.dev" />
     <title>誒，你等一下</title>
     <script>
-
+      // 沒帶參數＝從頭打開遊戲，先進大廳；大廳的「單機遊戲」會帶 ?play=solo 回來。測試網址（mode、scenario、aug…）照舊直接進遊戲。
       if (!location.search) location.replace('lobby/' + location.hash);
     </script>
-    <link rel="stylesheet" href="download-5dc464ecd1df.css" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="./download-5dc464ecd1df.css" />
+    <link rel="stylesheet" href="./style-56760978793b.css" />
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -28,7 +29,7 @@
     <div class="piece-window"><img src="./assets/lobby/loading-pieces.webp" alt="" width="1536" height="256" decoding="async" fetchpriority="low"></div>
   </div>
 </section>
-<script src="./play/download-screen-526b5652d3a8.js" data-entry="./play/main-53bf05479e86.js" data-query-only
+<script src="./play/download-screen-cbbe00b7154b.js" data-entry="./play/main-d6a34a0972ab.js" data-query-only
   onerror="document.getElementById('loading-status').textContent='載入失敗，請重新整理。';const retry=document.getElementById('retry-game');retry.hidden=false;retry.onclick=()=>location.reload()"></script>
   </body>
 </html>
