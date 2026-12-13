@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>誒，你等一下｜大廳</title>
+<link rel="icon" href="../assets/lobby/logo.webp">
 <link rel="stylesheet" href="lobby-904ba8bda2fe.css">
 <link rel="stylesheet" href="../download-5dc464ecd1df.css">
 <style>#solo.play { top: 246px; height: 64px; }
@@ -12,12 +13,10 @@
 .friend-link:focus-visible { outline: 3px solid #ffd464; outline-offset: 3px; }
 .friend-link.account-link { top: 14px; left: 136px; right: auto; width: auto; padding: 0 14px; height: 34px; border-radius: 999px; font-size: 14px; background: #433451; }</style>
 <meta name="room-server" content="https://a-wait-rooms.a-wait-rooms.workers.dev">
-<link rel="stylesheet" href="../room/arrival-4a2162ce3566.css">
+<link rel="stylesheet" href="../room/arrival-a0603cee8ecd.css">
 </head>
 <body class="arriving">
 <section id="arrival" aria-labelledby="arrival-title">
-  <canvas class="arrival-effects" aria-hidden="true" data-atlas="peizhen.webp"></canvas>
-  <div class="arrival-scene" aria-hidden="true"><span></span></div>
   <div class="arrival-panel">
     <img class="arrival-logo" src="../assets/lobby/logo.webp" alt="誒，你等一下">
     <h1 id="arrival-title">帳號登入</h1>
@@ -26,6 +25,9 @@
       <button type="button" id="arrival-guest">以訪客進入 <span aria-hidden="true">›</span></button>
     </div>
     <p id="arrival-status" role="status"></p>
+  </div>
+  <div class="arrival-art" aria-hidden="true">
+    <video class="arrival-shot" preload="none" muted loop playsinline></video>
   </div>
 </section>
 <canvas id="stage" aria-hidden="true"></canvas>
@@ -67,6 +69,6 @@
 </section>
 <script src="../play/download-screen-526b5652d3a8.js" data-lobby-entry="../play/lobby-74457b7a7681.js"
   onerror="document.getElementById('loading-status').textContent='載入失敗，請重新整理。';const retry=document.getElementById('retry-game');retry.hidden=false;retry.onclick=()=>location.reload()"></script>
-<script type="module" src="../room/lobby-entry-G3JKRSLH.js"></script>
+<script type="module" src="../room/lobby-entry-QJJL5EJV.js"></script>
 </body>
 </html>
